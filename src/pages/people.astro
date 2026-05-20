@@ -1,0 +1,155 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const phd = [
+  { name: 'Member Name', year: 'PhD, 2nd year', yearZh: '博士班二年級', research: 'Byzantine consensus protocols', researchZh: '拜占庭共識協議', photo: '' },
+  { name: 'Member Name', year: 'PhD, 1st year', yearZh: '博士班一年級', research: 'Smart contract formal verification', researchZh: '智能合約形式化驗證', photo: '' },
+  { name: 'Member Name', year: 'PhD, 1st year', yearZh: '博士班一年級', research: 'Layer-2 scaling solutions', researchZh: '第二層擴展方案', photo: '' },
+];
+
+const masters = [
+  { name: 'Member Name', year: 'MS, 2nd year', yearZh: '碩士班二年級', research: 'DeFi security analysis', researchZh: '去中心化金融安全分析', photo: '' },
+  { name: 'Member Name', year: 'MS, 2nd year', yearZh: '碩士班二年級', research: 'Cross-chain bridge protocols', researchZh: '跨鏈橋協議', photo: '' },
+  { name: 'Member Name', year: 'MS, 1st year', yearZh: '碩士班一年級', research: 'Wasm compiler optimization', researchZh: 'Wasm 編譯器最佳化', photo: '' },
+  { name: 'Member Name', year: 'MS, 1st year', yearZh: '碩士班一年級', research: 'Verifiable computation', researchZh: '可驗證計算', photo: '' },
+];
+
+const alumni = [
+  { name: 'Alumni Name', degree: 'PhD 2024', current: 'Postdoc, CMU', currentZh: '博士後研究員，卡內基美隆大學' },
+  { name: 'Alumni Name', degree: 'MS 2024', current: 'Engineer, Google', currentZh: '工程師，Google' },
+  { name: 'Alumni Name', degree: 'MS 2023', current: 'PhD student, MIT', currentZh: '博士生，麻省理工學院' },
+];
+---
+
+<Layout title="People" description="Members of NTU Consensus Labs — faculty, PhD students, master's students, and alumni.">
+  <section class="page-hero">
+    <div class="container">
+      <span class="section-label"><span class="t-en">The Team</span><span class="t-zh">我們的團隊</span></span>
+      <h1><span class="t-en">People</span><span class="t-zh">成員</span></h1>
+      <p>
+        <span class="t-en">We are a diverse group of researchers united by curiosity about distributed systems and trustworthy computing.</span>
+        <span class="t-zh">我們是一群對分散式系統與可信賴計算充滿熱情的研究者。</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- PI -->
+  <section>
+    <div class="container">
+      <div class="pi-card card">
+        <div class="pi-photo" style="background-image: url('/liao.jpg')"></div>
+        <div class="pi-info">
+          <span class="tag"><span class="t-en">Principal Investigator</span><span class="t-zh">實驗室主持人</span></span>
+          <h2 class="mt-2">Prof. Shih-Wei Liao <span class="pi-name-zh">（廖世偉）</span></h2>
+          <p class="pi-title">
+            <span class="t-en">Associate Professor, NTU CSIE</span>
+            <span class="t-zh">國立臺灣大學資訊工程學系 副教授</span>
+          </p>
+          <p class="text-muted mt-4">
+            <span class="t-en">Associate Professor at the Department of Computer Science and Information Engineering (CSIE), National Taiwan University. His research spans blockchain systems and consensus protocols, FinTech and internet finance, Android virtual machines, and compiler optimization. He leads NTU Consensus Labs with a focus on building trustworthy distributed systems.</span>
+            <span class="t-zh">國立臺灣大學資訊工程學系副教授，研究領域涵蓋區塊鏈系統與共識協議、金融科技（網路金融）、Android 虛擬機器及編譯器最佳化。他帶領台大共識實驗室，致力於構建可信賴的分散式系統。</span>
+          </p>
+          <div class="pi-links mt-6">
+            <a href="https://www.csie.ntu.edu.tw/~liao/" target="_blank" rel="noopener" class="btn btn-outline">
+              <span class="t-en">Faculty Page</span><span class="t-zh">教師頁面</span>
+            </a>
+            <a href="mailto:liao@csie.ntu.edu.tw" class="btn btn-outline">
+              <span class="t-en">Email</span><span class="t-zh">電子郵件</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PhD -->
+  <section style="background: var(--off-white); padding-top: 56px; padding-bottom: 56px;">
+    <div class="container">
+      <h2 class="group-title"><span class="t-en">PhD Students</span><span class="t-zh">博士生</span></h2>
+      <div class="grid-3">
+        {phd.map(m => (
+          <div class="member-card card">
+            <div class="member-photo" style={m.photo ? `background-image: url('${m.photo}')` : ''}></div>
+            <h3 class="member-name">{m.name}</h3>
+            <p class="member-year"><span class="t-en">{m.year}</span><span class="t-zh">{m.yearZh}</span></p>
+            <p class="text-muted mt-2" style="font-size:0.88rem">
+              <span class="t-en">{m.research}</span><span class="t-zh">{m.researchZh}</span>
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Master's -->
+  <section style="padding-top: 56px; padding-bottom: 56px;">
+    <div class="container">
+      <h2 class="group-title"><span class="t-en">Master's Students</span><span class="t-zh">碩士生</span></h2>
+      <div class="grid-4">
+        {masters.map(m => (
+          <div class="member-card card">
+            <div class="member-photo" style={m.photo ? `background-image: url('${m.photo}')` : ''}></div>
+            <h3 class="member-name">{m.name}</h3>
+            <p class="member-year"><span class="t-en">{m.year}</span><span class="t-zh">{m.yearZh}</span></p>
+            <p class="text-muted mt-2" style="font-size:0.85rem">
+              <span class="t-en">{m.research}</span><span class="t-zh">{m.researchZh}</span>
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Alumni -->
+  <section style="background: var(--off-white); padding-top: 56px; padding-bottom: 56px;">
+    <div class="container">
+      <h2 class="group-title"><span class="t-en">Alumni</span><span class="t-zh">畢業校友</span></h2>
+      <div class="alumni-list">
+        {alumni.map(a => (
+          <div class="alumni-row">
+            <div class="alumni-avatar"></div>
+            <div>
+              <p class="alumni-name">{a.name}</p>
+              <p class="text-muted" style="font-size:0.85rem">
+                {a.degree} ·
+                <span class="t-en">{a.current}</span>
+                <span class="t-zh">{a.currentZh}</span>
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: var(--white); padding: 72px 0 60px;
+  }
+  .page-hero .section-label { color: var(--sky); }
+  .page-hero h1 { color: var(--white); font-size: 2.8rem; margin: 8px 0 16px; }
+  .page-hero p { color: rgba(255,255,255,0.78); max-width: 560px; }
+
+  .pi-card { display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; }
+  .pi-photo { width: 180px; height: 180px; border-radius: 50%; background: var(--gray) center/cover; flex-shrink: 0; border: 4px solid var(--sky-pale); }
+  .pi-info { flex: 1; min-width: 240px; }
+  .pi-info h2 { font-size: 1.6rem; }
+  .pi-name-zh { font-size: 1rem; font-weight: 400; color: var(--text-muted); }
+  .pi-title { color: var(--blue); font-weight: 600; font-size: 0.92rem; margin-top: 4px; }
+  .pi-links { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .group-title { font-size: 1.5rem; margin-bottom: 28px; padding-bottom: 10px; border-bottom: 2px solid var(--blue); display: inline-block; padding-right: 24px; }
+
+  .member-card { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 28px 20px; }
+  .member-photo { width: 80px; height: 80px; border-radius: 50%; background: var(--gray) center/cover; margin-bottom: 14px; border: 3px solid var(--sky-pale); }
+  .member-name { font-size: 1rem; font-weight: 600; }
+  .member-year { font-size: 0.8rem; color: var(--blue); font-weight: 600; margin-top: 4px; }
+
+  .alumni-list { display: flex; flex-direction: column; }
+  .alumni-row { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--gray); }
+  .alumni-row:first-child { border-top: 1px solid var(--gray); }
+  .alumni-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--gray); flex-shrink: 0; }
+  .alumni-name { font-weight: 600; font-size: 0.95rem; }
+</style>

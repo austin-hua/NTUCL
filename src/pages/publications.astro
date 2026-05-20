@@ -1,0 +1,324 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const scholarUrl = 'https://scholar.google.com/citations?user=64YnhLEAAAAJ&hl=en';
+
+const publications = [
+  // 2025
+  { year: 2025, title: 'Efficient Bitcoin Address Classification Using Quantum-Inspired Feature Selection', authors: 'MF Sie, YJ Chang, CL Lin, CR Chang, SW Liao', venue: 'Quantum Machine Intelligence', citations: 3, tags: ['Blockchain', 'Quantum'] },
+  { year: 2025, title: 'Evaluating and Enhancing Performance through Macro-Op Fusion Optimization with RISC-V', authors: 'JY Shen, SW Liao', venue: 'ICPP Workshop 2024', citations: 3, tags: ['Compilers', 'Systems'] },
+  { year: 2025, title: 'Enhancing SLP Vectorization through Hybrid Slice Selection', authors: 'CH Wei, S Liao, CC Chen, CB Kuan', venue: 'ICPP Workshop 2025', citations: 0, tags: ['Compilers'] },
+  { year: 2025, title: 'Enhancing Superword-Level Parallelism on RISC-V through Custom Instruction Extensions', authors: 'MH Hsu, S Liao, CH Wei, CB Kuan', venue: 'ICPP Workshop 2025', citations: 0, tags: ['Compilers', 'Systems'] },
+  { year: 2025, title: 'Aspect-Based Sentiment Analysis with Enhanced Opinion Tree Parsing and Parameter-Efficient Fine-Tuning for Edge AI', authors: 'S Liao, CS Wang, CC Yeh, JW Lin', venue: 'Electronics', citations: 0, tags: ['Machine Learning'] },
+  // 2024
+  { year: 2024, title: 'Deep Q-Learning with Hybrid Quantum Neural Network on Solving Maze Problems', authors: 'HY Chen, YJ Chang, SW Liao, CR Chang', venue: 'Quantum Machine Intelligence', citations: 25, tags: ['Quantum', 'Machine Learning'] },
+  { year: 2024, title: 'A Novel Approach for Quantum Financial Simulation and Quantum State Preparation', authors: 'YJ Chang, WT Wang, HY Chen, SW Liao, CR Chang', venue: 'Quantum Machine Intelligence', citations: 17, tags: ['Quantum', 'FinTech'] },
+  { year: 2024, title: 'Progressive Bounded Error Piecewise Linear Approximation with Resolution Reduction for Time Series Data Compression', authors: 'JW Lin, S Liao, YH Tsai, CC Huang', venue: 'Sensors', citations: 1, tags: ['Big Data', 'Systems'] },
+  { year: 2024, title: 'Incident Analysis of Decentralized Finance', authors: 'CC Lin, CC Tsai, SW Liao', venue: 'IEEE ICBC 2024', citations: 1, tags: ['Blockchain', 'FinTech', 'Security'] },
+  // 2023
+  { year: 2023, title: 'The Prospects of Quantum Computing for Quantitative Finance and Beyond', authors: 'YJ Chang, MF Sie, SW Liao, CR Chang', venue: 'IEEE Nanotechnology Magazine', citations: 20, tags: ['Quantum', 'FinTech'] },
+  { year: 2023, title: 'Unveiling Vulnerabilities in DAO: A Comprehensive Security Analysis and Protective Framework', authors: 'CC Tsai, CC Lin, SW Liao', venue: 'IEEE International Conference on Blockchain (Blockchain 2023)', citations: 7, tags: ['Blockchain', 'Security'] },
+  { year: 2023, title: 'Accelerating OpenVX through Halide and MLIR', authors: 'SL Wu, XY Wang, MY Peng, SW Liao', venue: 'Journal of Signal Processing Systems', citations: 4, tags: ['Compilers', 'Systems'] },
+  { year: 2023, title: 'Preparing Random State for Quantum Financing with Quantum Walks', authors: 'YJ Chang, WT Wang, HY Chen, SW Liao, CR Chang', venue: 'arXiv preprint', citations: 4, tags: ['Quantum', 'FinTech'] },
+  { year: 2023, title: 'Accelerating OpenVX Application Kernels Using Halide Scheduling', authors: 'BY Zhao, MY Peng, XY Wang, SW Liao', venue: 'Journal of Signal Processing Systems', citations: 2, tags: ['Compilers', 'Systems'] },
+  { year: 2023, title: 'BLIP-Adapter: Parameter-Efficient Transfer Learning for Mobile Screenshot Captioning', authors: 'CY Chiang, IH Chang, SW Liao', venue: 'arXiv preprint', citations: 1, tags: ['Machine Learning'] },
+  { year: 2023, title: 'Accelerating Halide Framework by Automatic Affine Scheduling Using Stochastic Optimization on MLIR', authors: 'XY Wang, JY Shen, SW Liao', venue: 'arXiv preprint', citations: 0, tags: ['Compilers'] },
+  // 2022
+  { year: 2022, title: 'A Deep Learning-Based Chinese Semantic Parser for the Almond Virtual Assistant', authors: 'S Liao, CH Hsu, JW Lin, YT Wu, FY Leu', venue: 'Sensors', citations: 4, tags: ['Machine Learning'] },
+  { year: 2022, title: 'A Two-Way Atomic Exchange Protocol for Peer-to-Peer Data Trading', authors: 'ZJ Wang, CC Huang, SW Liao, ZS Yuan', venue: 'Science and Information Conference', citations: 1, tags: ['Blockchain'] },
+  // 2021
+  { year: 2021, title: 'Rethinking the Implementation Tricks and Monotonicity Constraint in Cooperative Multi-Agent Reinforcement Learning', authors: 'J Hu, S Jiang, SA Harding, H Wu, S Liao', venue: 'arXiv preprint', citations: 179, tags: ['Machine Learning'] },
+  { year: 2021, title: 'Policy Regularization via Noisy Advantage Values for Cooperative Multi-Agent Actor-Critic Methods', authors: 'J Hu, S Hu, S Liao', venue: 'arXiv preprint', citations: 34, tags: ['Machine Learning'] },
+  { year: 2021, title: 'Multi-Layer Aggregate Verification for IoT Blockchain', authors: 'J Wu, MF Sie, SA Harding, CL Lin, ST Wang, S Liao', venue: 'BRAINS 2021', citations: 6, tags: ['Blockchain', 'IoT'] },
+  { year: 2021, title: 'Testbed Design and Performance Analysis for Multilayer Blockchains', authors: 'DY Tsai, SA Harding, MF Sie, S Liao', venue: 'IEEE ICBC 2021', citations: 6, tags: ['Blockchain', 'Systems'] },
+  { year: 2021, title: 'Revisiting the Monotonicity Constraint in Cooperative Multi-Agent Reinforcement Learning', authors: 'J Hu, S Jiang, SA Harding, H Wu, S Liao', venue: 'arXiv preprint', citations: 5, tags: ['Machine Learning'] },
+  { year: 2021, title: 'View-Based Federated Byzantine Agreement System for Environmental Blockchain', authors: 'YC Liao, YS Su, HC Tsai, KY Chiang, SA Harding, MF Sie, S Liao', venue: 'BRAINS 2021', citations: 2, tags: ['Blockchain', 'Consensus'] },
+  { year: 2021, title: 'Node2Grids: A Cost-Efficient Uncoupled Training Framework for Large-Scale Graph Learning', authors: 'D Yang, C Chen, Y Zheng, Z Zheng, S Liao', venue: 'ACM CIKM 2021', citations: 1, tags: ['Machine Learning', 'Big Data'] },
+  { year: 2021, title: 'Intra- and Inter-Layer Transformation to Reduce Memory Traffic for CNN Computation', authors: 'PW Liao, WC Hsu, SW Liao', venue: 'ICPP Workshop 2021', citations: 1, tags: ['Machine Learning', 'Systems'] },
+  // 2020
+  { year: 2020, title: 'Real-Time Identification of Irrigation Water Pollution Sources and Pathways with a Wireless Sensor Network and Blockchain Framework', authors: 'YP Lin, H Mukhtar, KT Huang, JR Petway, CM Lin, CF Chou, SW Liao', venue: 'Sensors', citations: 77, tags: ['Blockchain', 'IoT'] },
+  { year: 2020, title: 'Endex: Degree of Mining Power Decentralization for Proof-of-Work Based Blockchain Systems', authors: 'R Chen, IP Tu, KE Chuang, QX Lin, SW Liao, W Liao', venue: 'IEEE Network', citations: 26, tags: ['Blockchain', 'Security'] },
+  { year: 2020, title: 'Statistical Models and Stochastic Optimization in Financial Technology and Investment Science', authors: 'TL Lai, SW Liao, SPS Wong, H Xu', venue: 'Annals of Mathematical Sciences and Applications', citations: 17, tags: ['FinTech'] },
+  { year: 2020, title: 'QR-MIX: Distributional Value Function Factorisation for Cooperative Multi-Agent Reinforcement Learning', authors: 'J Hu, SA Harding, H Wu, S Hu, S Liao', venue: 'arXiv preprint', citations: 14, tags: ['Machine Learning'] },
+  { year: 2020, title: 'Method and System for Sharing Privacy Data Based on Smart Contracts', authors: 'E Chang, CH Mei, CT Liu, SW Liao, WC Lin, PW Liao, WK Fu', venue: 'US Patent Application', citations: 12, tags: ['Blockchain', 'Patent'] },
+  { year: 2020, title: 'Soteria: A Provably Compliant User Right Manager Using a Novel Two-Layer Blockchain Technology', authors: 'WK Fu, YS Lin, G Campagna, CT Liu, DY Tsai, CH Mei, EY Chang, et al.', venue: 'IEEE Infrastructure Conference 2020', citations: 10, tags: ['Blockchain', 'Security'] },
+  { year: 2020, title: '3-To-1 Pipeline: Restructuring Transfer Learning Pipelines for Medical Imaging Classification via Optimized GAN Synthetic Images', authors: 'RZJ Choong, SA Harding, B Tang, S Liao', venue: 'IEEE EMBC 2020', citations: 5, tags: ['Machine Learning'] },
+  { year: 2020, title: 'An Uncoupled Training Architecture for Large Graph Learning', authors: 'D Yang, C Chen, Y Zheng, Z Zheng, S Liao', venue: 'arXiv preprint', citations: 0, tags: ['Machine Learning', 'Big Data'] },
+  // 2019
+  { year: 2019, title: 'RelGAN: Multi-Domain Image-to-Image Translation via Relative Attributes', authors: 'PW Wu, YJ Lin, CH Chang, EY Chang, SW Liao', venue: 'IEEE/CVF International Conference on Computer Vision (ICCV 2019)', citations: 202, tags: ['Machine Learning'] },
+  { year: 2019, title: 'An Evaluation of Bitcoin Address Classification Based on Transaction History Summarization', authors: 'YJ Lin, PW Wu, CH Hsu, IP Tu, S Liao', venue: 'IEEE International Conference on Blockchain and Cryptocurrency (ICBC 2019)', citations: 120, tags: ['Blockchain', 'Security'] },
+  { year: 2019, title: 'Autonomous and Malware-Proof Blockchain-Based Firmware Update Platform with Efficient Batch Verification for Internet of Things Devices', authors: 'JW Hu, LY Yeh, SW Liao, CS Yang', venue: 'Computers & Security', citations: 60, tags: ['Blockchain', 'IoT', 'Security'] },
+  { year: 2019, title: 'Sensor Data Compression Using Bounded Error Piecewise Linear Approximation with Resolution Reduction', authors: 'JW Lin, S Liao, FY Leu', venue: 'Energies', citations: 25, tags: ['IoT', 'Big Data'] },
+  { year: 2019, title: 'KUnet: Microscopy Image Segmentation with Deep UNet Based Convolutional Networks', authors: 'SW Chang, SW Liao', venue: 'IEEE International Conference on Systems, Man and Cybernetics (SMC 2019)', citations: 20, tags: ['Machine Learning'] },
+  { year: 2019, title: 'A Halide-Based Synergistic Computing Framework for Heterogeneous Systems', authors: 'SW Liao, SY Kuang, CL Kao, CH Tu', venue: 'Journal of Signal Processing Systems', citations: 16, tags: ['Compilers', 'Systems'] },
+  { year: 2019, title: 'A Novel Bounded-Error Piecewise Linear Approximation Algorithm for Streaming Sensor Data in Edge Computing', authors: 'JW Lin, S Liao, FY Leu', venue: 'International Conference on Intelligent Networking and Collaborative Systems (INCoS 2019)', citations: 3, tags: ['IoT', 'Big Data'] },
+  // 2018
+  { year: 2018, title: 'Governance on the Drug Supply Chain via Gcoin Blockchain', authors: 'JH Tseng, YC Liao, B Chong, S Liao', venue: 'International Journal of Environmental Research and Public Health', citations: 459, tags: ['Blockchain', 'FinTech'] },
+  { year: 2018, title: 'DeepLinQ: Distributed Multi-Layer Ledgers for Privacy-Preserving Data Sharing', authors: 'EY Chang, SW Liao, CT Liu, WC Lin, PW Liao, WK Fu, CH Mei, EJ Chang', venue: 'IEEE AIVR 2018', citations: 34, tags: ['Blockchain', 'Security'] },
+  { year: 2018, title: 'Personalized Difficulty Adjustment for Countering the Double-Spending Attack in Proof-of-Work Consensus Protocols', authors: 'CN Chou, YJ Lin, R Chen, HY Chang, IP Tu, SW Liao', venue: 'IEEE iThings 2018', citations: 13, tags: ['Blockchain', 'Consensus', 'Security'] },
+  { year: 2018, title: 'System and Method for Managing Static Divergence in a SIMD Computing Architecture', authors: 'CK Lo, SW Liao, HAN Cheng-Ting, D Ju', venue: 'US Patent 9,921,838', citations: 4, tags: ['Compilers', 'Patent'] },
+  { year: 2018, title: 'E-University Applications: A Privacy-Preserving Diploma Notarization Platform in Taiwan', authors: 'LY Yeh, WJ Tsaur, SW Liao, CF Huang, JC Chang, CC Lin', venue: 'Proceedings of the International Conference on e-Learning, e-Business', citations: 1, tags: ['Blockchain'] },
+  // 2017
+  { year: 2017, title: 'Blockchain: The Evolutionary Next Step for ICT E-Agriculture', authors: 'YP Lin, JR Petway, J Anthony, H Mukhtar, SW Liao, CF Chou, YF Ho', venue: 'Environments', citations: 454, tags: ['Blockchain'] },
+  { year: 2017, title: 'Applying Blockchain to an Automated Clearinghouse System', authors: 'L Yen-Chih, JH Tseng, S Liao', venue: 'TANET 2017', citations: 2, tags: ['Blockchain', 'FinTech'] },
+  { year: 2017, title: 'A Profile-Guided Synergistic Computation Framework for Halide', authors: 'SW Liao, CL Kao, Y Shimizu', venue: 'Journal of Systems Architecture', citations: 0, tags: ['Compilers', 'Systems'] },
+  // 2016
+  { year: 2016, title: 'Digital Currency Management Method and Digital Currency Node Apparatus', authors: 'SW Liao, YC Hsieh', venue: 'US Patent Application 14/874,482', citations: 43, tags: ['FinTech', 'Patent'] },
+  { year: 2016, title: 'Electronic Currency Management Method and Electronic Currency System', authors: 'SW Liao, CJ Chang, CN Chou', venue: 'US Patent Application 14/874,483', citations: 20, tags: ['FinTech', 'Patent'] },
+  { year: 2016, title: 'Method and System for Digital Currency Transaction Signature and Digital Currency Transaction Device Thereof', authors: 'SW Liao, PT Huang', venue: 'US Patent Application 14/874,481', citations: 11, tags: ['FinTech', 'Patent'] },
+  { year: 2016, title: 'Locality-Aware Scheduling for Stencil Code in Halide', authors: 'SW Liao, SJ Tsai, CH Yang, CK Lo', venue: 'ICPPW 2016', citations: 5, tags: ['Compilers', 'Systems'] },
+  { year: 2016, title: 'FaceDNA: Intelligent Face Recognition System with Intel RealSense 3D Camera', authors: 'D Ye, SW Liao', venue: 'IPCV 2016', citations: 3, tags: ['Machine Learning'] },
+  { year: 2016, title: 'Deadline Is Not Enough: Importance-Aware Transmission Control Protocol for Server-Centric Data Centers', authors: 'MH Chen, SC Wang, SW Liao, IH Chung, CF Chou', venue: 'IEEE Systems Journal', citations: 1, tags: ['Systems'] },
+  // 2015
+  { year: 2015, title: 'Machine Learning-Based Configuration Parameter Tuning on Hadoop System', authors: 'CO Chen, YQ Zhuo, CC Yeh, CM Lin, SW Liao', venue: 'IEEE International Congress on Big Data 2015', citations: 76, tags: ['Machine Learning', 'Big Data'] },
+  // 2013
+  { year: 2013, title: 'Methods and Apparatuses for Compiler-Creating Helper Threads for Multi-Threading', authors: 'SW Liao, X Tian, GF Hoflehner, H Wang, DM Lavery, P Wang, D Kim, et al.', venue: 'US Patent 8,612,949', citations: 30, tags: ['Compilers', 'Patent'] },
+  { year: 2013, title: 'Design and Implementation of High-Level Compute on Android Systems', authors: 'HS Chen, JY Chiou, CY Yang, Y Wu, W Hwang, HC Hung, S Liao', venue: 'IEEE ESTIMedia 2013', citations: 11, tags: ['Systems'] },
+  { year: 2013, title: 'Android RenderScript on LLVM', authors: 'SW Liao', venue: 'Unpublished technical report', citations: 6, tags: ['Compilers', 'Systems'] },
+  { year: 2013, title: 'High-Level Compute APIs and Performance Portability on Android', authors: 'SW Liao', venue: 'IEEE ESTIMedia 2013', citations: 0, tags: ['Systems'] },
+  // 2012
+  { year: 2012, title: 'Compiler-Based Scheduling Optimization Hints for User-Level Threads', authors: 'SW Liao, RN Rakvic, RA Hankins, H Wang, G Wu, GY Lueh, X Tian, et al.', venue: 'US Patent 8,205,200', citations: 38, tags: ['Compilers', 'Patent'] },
+  // 2011
+  { year: 2011, title: 'Computation Transformations for Streaming Applications on Multiprocessors', authors: 'SW Liao, Z Du, G Wu, K Lueh, Z Ying, J Peng', venue: 'US Patent 7,953,158', citations: 8, tags: ['Compilers', 'Patent'] },
+  // 2010
+  { year: 2010, title: 'Taming Hardware Event Samples for FDO Compilation', authors: 'D Chen, N Vachharajani, R Hundt, S Liao, V Ramasamy, P Yuan, W Chen, et al.', venue: 'IEEE/ACM CGO 2010', citations: 106, tags: ['Compilers'] },
+  { year: 2010, title: 'Systems and Methods for Affine-Partitioning Programs onto Multiple Processing Units', authors: 'ZH Du, SW Liao, G Wu, GY Lueh', venue: 'US Patent 7,793,278', citations: 59, tags: ['Compilers', 'Patent', 'Parallelization'] },
+  { year: 2010, title: 'Generating Efficient Parallel Code Using Partitioning, Coalescing, and Degenerative Loop and Guard Removal', authors: 'SW Liao, ZH Du, BQ Cheng, G Wu, GY Lueh', venue: 'US Patent 7,757,222', citations: 57, tags: ['Compilers', 'Patent', 'Parallelization'] },
+  { year: 2010, title: 'Splitting the Computation Space to Optimize Parallel Code', authors: 'ZH Du, SW Liao, G Wu, GY Lueh', venue: 'US Patent 7,689,980', citations: 20, tags: ['Compilers', 'Patent', 'Parallelization'] },
+  // 2009
+  { year: 2009, title: 'Machine Learning-Based Prefetch Optimization for Data Center Applications', authors: 'S Liao, TH Hung, D Nguyen, C Chou, C Tu, H Zhou', venue: 'ACM/IEEE SC 2009', citations: 121, tags: ['Machine Learning', 'Systems'] },
+  { year: 2009, title: 'Prefetch Optimizations on Large-Scale Applications via Parameter Value Prediction', authors: 'S Liao, TH Hung, D Nguyen, H Zhou, C Chou, C Tu', venue: 'ACM ICS 2009', citations: 5, tags: ['Systems', 'Compilers'] },
+  // 2008
+  { year: 2008, title: 'System and Method for Generating Object Code for Map-Reduce Idioms in Multiprocessor Systems', authors: 'SW Liao, B Huang, G Chen', venue: 'US Patent Application', citations: 83, tags: ['Compilers', 'Patent', 'Parallelization'] },
+  { year: 2008, title: 'Methods and Apparatuses for Reducing Memory Latency in a Software Application', authors: 'X Tian, SW Liao, H Wang, M Girkar, J Shen, P Wang, G Haab, et al.', venue: 'US Patent 7,328,433', citations: 40, tags: ['Compilers', 'Patent'] },
+  { year: 2008, title: 'Methods and Apparatuses for Thread Management of Multi-Threading', authors: 'GF Hoflehner, SW Liao, X Tian, H Wang, DM Lavery, P Wang, D Kim, et al.', venue: 'US Patent 7,398,521', citations: 38, tags: ['Compilers', 'Patent'] },
+  { year: 2008, title: 'Method and Apparatus for Efficient Execution of Interprocedural Transactional Memory Code While Maintaining Safety', authors: 'SW Liao, X Qi, C Fu, W Li', venue: 'US Patent Application 11/728,781', citations: 0, tags: ['Compilers', 'Patent'] },
+  // 2007
+  { year: 2007, title: 'Data Transformations for Streaming Applications on Multiprocessors', authors: 'SW Liao, Z Du, G Wu, GY Lueh, Z Ying, J Peng', venue: 'US Patent Application 11/234,484', citations: 42, tags: ['Compilers', 'Patent'] },
+  { year: 2007, title: 'Parallel XML Transformations on Multi-Core Processors', authors: 'Y Sun, T Li, Q Zhang, J Yang, S Liao', venue: 'IEEE ICEBE 2007', citations: 12, tags: ['Systems', 'Parallelization'] },
+  { year: 2007, title: 'Multi-Disciplinary Simulation and Analysis of Complex Product in Service Oriented Environment', authors: 'H Wang, S Liao, H Zhang', venue: 'IEEE SOCA 2007', citations: 3, tags: ['Systems'] },
+  { year: 2007, title: 'Scalable Lossless High Definition Image Coding on Multicore Platforms', authors: 'SW Liao, SH Hung, CH Tu, JH Chen', venue: 'International Conference on Embedded and Ubiquitous Computing 2007', citations: 2, tags: ['Systems', 'Parallelization'] },
+  { year: 2007, title: 'DJ: A Transparent Java-Integrated Data Access System', authors: 'S Liao, K Wu', venue: 'IEEE ICEBE 2007', citations: 0, tags: ['Systems'] },
+  // 2006
+  { year: 2006, title: 'Data and Computation Transformations for Brook Streaming Applications on Multiprocessors', authors: 'S Liao, Z Du, G Wu, GY Lueh', venue: 'IEEE/ACM CGO 2006', citations: 115, tags: ['Compilers', 'Parallelization'] },
+  { year: 2006, title: 'Parallelizing User-Defined and Implicit Reductions Globally on Multiprocessors', authors: 'SW Liao', venue: 'Asia-Pacific Conference on Advances in Computer Systems Architecture 2006', citations: 6, tags: ['Compilers', 'Parallelization'] },
+  { year: 2006, title: 'Service Monitoring and Management on Multicore Platforms', authors: 'KJ Lin, SW Liao', venue: 'IEEE ICEBE 2006', citations: 5, tags: ['Systems'] },
+  // 2005
+  { year: 2005, title: 'Methods and Apparatuses for Compiler-Creating Helper Threads for Multi-Threading', authors: 'SW Liao, X Tian, G Hoflehner, H Wang, D Lavery, P Wang, D Kim, et al.', venue: 'US Patent Application 10/676,889', citations: 58, tags: ['Compilers', 'Patent'] },
+  { year: 2005, title: 'Methods and Apparatuses for Thread Management of Multi-Threading', authors: 'G Hoflehner, SW Liao, X Tian, H Wang, D Lavery, P Wang, D Kim, et al.', venue: 'US Patent Application 10/676,581', citations: 54, tags: ['Compilers', 'Patent'] },
+  { year: 2005, title: 'Interprocedural Analysis for Parallelization', authors: 'MW Hall, SP Amarasinghe, BR Murphy, SW Liao, MS Lam', venue: 'ACM Transactions on Programming Languages and Systems (TOPLAS)', citations: 91, tags: ['Compilers', 'Parallelization'] },
+  { year: 2005, title: 'A Code Generation Algorithm for Affine Partitioning Framework', authors: 'S Liao, Z Du, G Wu, G Lueh', venue: 'ICPADS 2005', citations: 2, tags: ['Compilers', 'Parallelization'] },
+  { year: 2005, title: 'Parallel Processing of a Raytracer for GPU vs. for CPU', authors: 'SW Liao, Z Du, G Wu, GY Lueh', venue: 'PDPTA 2005', citations: 1, tags: ['Compilers', 'Parallelization'] },
+  // 2002
+  { year: 2002, title: 'Method and Apparatus for Compiler-Generated Triggering of Auxiliary Codes', authors: 'D Lavery, H Wang, G Hoflehner, SW Liao, J Shen, E Grochowski, D Sehr, et al.', venue: 'US Patent Application', citations: 84, tags: ['Compilers', 'Patent'] },
+  { year: 2002, title: 'Speculative Precomputation: Exploring the Use of Multithreading for Latency', authors: 'H Wang, PH Wang, RD Weldon, SM Ettinger, H Saito, M Girkar, S Liao, et al.', venue: 'Intel Technology Journal', citations: 68, tags: ['Compilers', 'Systems', 'Parallelization'] },
+  // 2001
+  { year: 2001, title: 'Blocking and Array Contraction Across Arbitrarily Nested Loops Using Affine Partitioning', authors: 'AW Lim, SW Liao, MS Lam', venue: 'ACM PPoPP 2001', citations: 229, tags: ['Compilers', 'Parallelization'] },
+  // 1999
+  { year: 1999, title: 'SUIF Explorer: An Interactive and Interprocedural Parallelizer', authors: 'SW Liao, A Diwan, RP Bosch Jr, A Ghuloum, MS Lam', venue: 'ACM PPoPP 1999', citations: 228, tags: ['Compilers', 'Parallelization'] },
+  // 1997
+  { year: 1997, title: 'Software and Hardware for Exploiting Speculative Parallelism with a Multiprocessor', authors: 'J Oplinger, D Heine, SW Liao, BA Nayfeh, MS Lam, K Olukotun', venue: 'Stanford University Technical Report', citations: 141, tags: ['Compilers', 'Systems', 'Parallelization'] },
+  // 1996
+  { year: 1996, title: 'Maximizing Multiprocessor Performance with the SUIF Compiler', authors: 'MW Hall, JM Anderson, SP Amarasinghe, BR Murphy, SW Liao, et al.', venue: 'Computer (IEEE)', citations: 799, tags: ['Compilers', 'Parallelization'] },
+  { year: 1996, title: 'Multiprocessors from a Software Perspective', authors: 'SP Amarasinghe, JM Anderson, CS Wilson, SW Liao, BR Murphy, et al.', venue: 'IEEE Micro', citations: 68, tags: ['Compilers', 'Parallelization', 'Systems'] },
+  { year: 1996, title: 'Getting Performance out of Multiprocessors with the SUIF Compiler', authors: 'MW Hall, JM Anderson, SP Amarasinghe, BR Murphy, SW Liao, et al.', venue: 'IEEE Computer', citations: 6, tags: ['Compilers', 'Parallelization'] },
+  // 1995
+  { year: 1995, title: 'Detecting Coarse-Grain Parallelism Using an Interprocedural Parallelizing Compiler', authors: 'MH Hall, SP Amarasinghe, BR Murphy, SW Liao, MS Lam', venue: 'ACM/IEEE Supercomputing Conference (SC 1995)', citations: 216, tags: ['Compilers', 'Parallelization'] },
+  { year: 1995, title: 'Interprocedural Analysis for Parallelization', authors: 'MW Hall, BR Murphy, SP Amarasinghe, SW Liao, MS Lam', venue: 'Languages and Compilers for Parallel Computing (LCPC 1995)', citations: 83, tags: ['Compilers', 'Parallelization'] },
+  { year: 1995, title: 'An Overview of the SUIF Compiler System', authors: 'R Wilson, R French, C Wilson, S Amarasinghe, J Anderson, S Tjiang, et al.', venue: 'Stanford University Technical Report', citations: 31, tags: ['Compilers'] },
+  { year: 1995, title: 'Interprocedural Parallelization Analysis: A Case Study', authors: 'MW Hall, BR Murphy, SP Amarasinghe, S Liao, MS Lam', venue: 'Parallel Processing (PP 1995)', citations: 27, tags: ['Compilers', 'Parallelization'] },
+  { year: 1995, title: 'Interprocedural Parallelization Analysis: Preliminary Results', authors: 'MW Hall, SP Amarasinghe, BR Murphy, SW Liao, MS Lam', venue: 'Computer (IEEE)', citations: 5, tags: ['Compilers', 'Parallelization'] },
+  { year: 1995, title: 'Overview of an Interprocedural Automatic Parallelization System', authors: 'M Hall, B Murphy, S Amarasinghe, SW Liao, M Lam', venue: 'Fifth International Workshop on Compilers for Parallel Computers (CPC 1995)', citations: 3, tags: ['Compilers', 'Parallelization'] },
+  // 1994
+  { year: 1994, title: 'SUIF: An Infrastructure for Research on Parallelizing and Optimizing Compilers', authors: 'RP Wilson, RS French, CS Wilson, SP Amarasinghe, JM Anderson, et al.', venue: 'ACM SIGPLAN Notices', citations: 774, tags: ['Compilers', 'Parallelization'] },
+  { year: 1994, title: 'The SUIF Compiler System: A Parallelizing and Optimizing Research Compiler', authors: 'R Wilson, R French, C Wilson, S Amarasinghe, J Anderson, S Tjiang, et al.', venue: 'Stanford University Technical Report', citations: 94, tags: ['Compilers'] },
+  { year: 1994, title: 'SUIF: A Parallelizing and Optimizing Research Compiler', authors: 'R Wilson, R French, C Wilson, S Amarasinghe, J Anderson, S Tjiang, et al.', venue: 'ACM SIGPLAN Notices', citations: 36, tags: ['Compilers', 'Parallelization'] },
+];
+
+const years = [...new Set(publications.map(p => p.year))].sort((a, b) => b - a);
+const totalCitations = publications.reduce((s, p) => s + p.citations, 0);
+---
+
+<Layout title="Publications" description="All research publications by Prof. Shih-Wei Liao and NTU Consensus Labs.">
+  <section class="page-hero">
+    <div class="container hero-inner">
+      <div>
+        <span class="section-label">
+          <span class="t-en">Our Work</span><span class="t-zh">研究成果</span>
+        </span>
+        <h1><span class="t-en">Publications</span><span class="t-zh">發表論文</span></h1>
+        <p>
+          <span class="t-en">Peer-reviewed papers and patents by Prof. Shih-Wei Liao and NTU Consensus Labs members.</span>
+          <span class="t-zh">廖世偉教授與台大共識實驗室成員之學術論文與專利。</span>
+        </p>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-num">{publications.length}</span>
+            <span class="stat-label t-en">Publications</span>
+            <span class="stat-label t-zh">發表論文</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">{totalCitations.toLocaleString()}+</span>
+            <span class="stat-label t-en">Citations</span>
+            <span class="stat-label t-zh">引用次數</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">{years.length}</span>
+            <span class="stat-label t-en">Years Active</span>
+            <span class="stat-label t-zh">研究年份</span>
+          </div>
+        </div>
+      </div>
+      <a href={scholarUrl} target="_blank" rel="noopener" class="scholar-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+          <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+        </svg>
+        <span class="t-en">Google Scholar Profile ↗</span>
+        <span class="t-zh">Google Scholar 個人檔案 ↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Year navigation -->
+  <div class="year-nav-bar">
+    <div class="container year-nav">
+      {years.map(y => <a href={`#y${y}`} class="year-pill">{y}</a>)}
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      {years.map(year => (
+        <div class="year-group" id={`y${year}`}>
+          <h2 class="year-heading">{year}</h2>
+          <div class="pub-list">
+            {publications.filter(p => p.year === year).map(pub => (
+              <article class="pub-item card">
+                <div class="pub-meta">
+                  <span class="pub-venue">{pub.venue}</span>
+                  {pub.tags.map(t => <span class="tag">{t}</span>)}
+                </div>
+                <h3 class="pub-title">{pub.title}</h3>
+                <p class="pub-authors text-muted">{pub.authors}</p>
+                <div class="pub-footer mt-4">
+                  <span class="cite-count">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/>
+                      <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/>
+                    </svg>
+                    {pub.citations.toLocaleString()}
+                    <span class="t-en">citations</span><span class="t-zh">引用</span>
+                  </span>
+                  <a href={scholarUrl} target="_blank" rel="noopener" class="scholar-link">Google Scholar ↗</a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: var(--white);
+    padding: 72px 0 60px;
+  }
+  .hero-inner { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+  .page-hero .section-label { color: var(--sky); }
+  .page-hero h1 { color: var(--white); font-size: 2.8rem; margin: 8px 0 16px; }
+  .page-hero > .container > div > p { color: rgba(255,255,255,0.78); max-width: 520px; }
+
+  .hero-stats { display: flex; gap: 32px; margin-top: 28px; flex-wrap: wrap; }
+  .stat { display: flex; flex-direction: column; }
+  .stat-num { font-size: 2rem; font-weight: 800; color: var(--white); line-height: 1; }
+  .stat-label { font-size: 0.78rem; color: var(--sky); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 4px; }
+
+  .scholar-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.30);
+    border-radius: var(--radius);
+    color: var(--white);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all var(--transition);
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .scholar-btn:hover { background: rgba(255,255,255,0.22); color: var(--white); }
+
+  /* Year nav */
+  .year-nav-bar {
+    position: sticky;
+    top: 76px;
+    background: var(--white);
+    border-bottom: 1px solid var(--gray);
+    z-index: 50;
+    padding: 10px 0;
+  }
+  .year-nav {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .year-pill {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--off-white);
+    border: 1px solid var(--gray);
+    transition: all var(--transition);
+    text-decoration: none;
+  }
+  .year-pill:hover { background: var(--navy); color: var(--white); border-color: var(--navy); }
+
+  .year-group { margin-bottom: 56px; scroll-margin-top: 140px; }
+  .year-heading {
+    font-size: 1.5rem;
+    color: var(--navy);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--blue);
+    display: inline-block;
+    padding-right: 24px;
+  }
+
+  .pub-list { display: flex; flex-direction: column; gap: 14px; }
+  .pub-item { padding: 20px 24px; }
+  .pub-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .pub-venue { font-size: 0.78rem; font-weight: 700; color: var(--blue); margin-right: 4px; }
+  .pub-title { font-size: 1rem; font-weight: 600; line-height: 1.4; }
+  .pub-authors { font-size: 0.85rem; margin-top: 4px; }
+
+  .pub-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .cite-count { display: inline-flex; align-items: center; gap: 5px; font-size: 0.8rem; color: var(--text-muted); font-weight: 500; }
+  .scholar-link {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 4px;
+    background: var(--off-white);
+    color: var(--navy);
+    border: 1px solid var(--gray);
+    transition: all var(--transition);
+    text-decoration: none;
+  }
+  .scholar-link:hover { background: var(--navy); color: var(--white); border-color: var(--navy); }
+
+  @media (max-width: 600px) {
+    .hero-inner { flex-direction: column; align-items: flex-start; }
+    .year-nav-bar { top: 76px; }
+  }
+</style>

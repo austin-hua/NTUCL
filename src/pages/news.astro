@@ -1,0 +1,119 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const news = [
+  {
+    date: '2025-05-10', dateDisplay: 'May 10, 2025',
+    tag: { en: 'Publication', zh: '論文發表' }, tagColor: '#4A6FA5',
+    en: {
+      title: 'Paper accepted at IEEE ICDCS 2025',
+      body: 'Our paper "Adaptive Byzantine Fault-Tolerant Consensus under Dynamic Participation" has been accepted at the 45th IEEE International Conference on Distributed Computing Systems (ICDCS 2025). Congratulations to all authors!',
+    },
+    zh: {
+      title: '論文獲 IEEE ICDCS 2025 接受',
+      body: '我們的論文《動態參與下的自適應拜占庭容錯共識》獲第 45 屆 IEEE 分散式計算系統國際會議（ICDCS 2025）接受，恭喜所有作者！',
+    },
+  },
+  {
+    date: '2025-04-20', dateDisplay: 'April 20, 2025',
+    tag: { en: 'Talk', zh: '演講' }, tagColor: '#2A7A6F',
+    en: {
+      title: 'Invited talk at Academia Sinica',
+      body: 'Prof. Liao gave an invited talk on "Scalable BFT Consensus for Open Networks" at the Institute of Information Science, Academia Sinica. Slides are available on request.',
+    },
+    zh: {
+      title: '受邀於中央研究院演講',
+      body: '廖教授於中央研究院資訊科學研究所發表題為《開放式網路中可擴展的拜占庭容錯共識》之受邀演講，簡報可來信索取。',
+    },
+  },
+  {
+    date: '2025-03-15', dateDisplay: 'March 15, 2025',
+    tag: { en: 'Grant', zh: '研究計畫' }, tagColor: '#7A5C2A',
+    en: {
+      title: 'New NSTC research grant awarded',
+      body: 'The lab received a new 3-year research grant from the National Science and Technology Council (NSTC) for our project on blockchain security and incentive design.',
+    },
+    zh: {
+      title: '獲得國科會研究計畫補助',
+      body: '本實驗室獲得國家科學及技術委員會（國科會）3年期研究計畫補助，聚焦區塊鏈安全與激勵機制設計，期待在此方向拓展研究成果。',
+    },
+  },
+  {
+    date: '2025-01-06', dateDisplay: 'January 6, 2025',
+    tag: { en: 'Lab News', zh: '實驗室消息' }, tagColor: '#4A4A8A',
+    en: {
+      title: 'Welcome, new lab members!',
+      body: 'We welcome three new members joining the lab for Spring 2025 — two new PhD students and one master\'s student. We\'re thrilled to have them and look forward to exciting research ahead!',
+    },
+    zh: {
+      title: '歡迎新成員加入！',
+      body: '歡迎三位新成員在 2025 春季學期加入實驗室——兩位新博士生與一位碩士生，非常高興與他們共事，期待未來精彩的研究成果！',
+    },
+  },
+  {
+    date: '2024-12-01', dateDisplay: 'December 1, 2024',
+    tag: { en: 'Award', zh: '獎項' }, tagColor: '#7A2A4A',
+    en: {
+      title: 'Best Paper Award at IEEE Blockchain 2024',
+      body: 'Our paper on verifiable data provenance in permissioned blockchains received the Best Paper Award at the 2024 IEEE International Conference on Blockchain. Congratulations to the team!',
+    },
+    zh: {
+      title: '榮獲 IEEE Blockchain 2024 最佳論文獎',
+      body: '我們關於可許可式區塊鏈中可驗證資料來源的論文，榮獲 2024 IEEE 區塊鏈國際會議最佳論文獎，恭喜所有團隊成員！',
+    },
+  },
+];
+---
+
+<Layout title="News" description="Latest news and updates from NTU Consensus Labs.">
+  <section class="page-hero">
+    <div class="container">
+      <span class="section-label"><span class="t-en">Updates</span><span class="t-zh">最新動態</span></span>
+      <h1><span class="t-en">News</span><span class="t-zh">消息</span></h1>
+      <p>
+        <span class="t-en">The latest from our lab — publications, awards, talks, and team updates.</span>
+        <span class="t-zh">實驗室最新動態——論文發表、獲獎、演講與團隊消息。</span>
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="news-feed">
+        {news.map(item => (
+          <article class="news-card card">
+            <div class="news-header">
+              <span class="news-tag" style={`background: ${item.tagColor}22; color: ${item.tagColor}`}>
+                <span class="t-en">{item.tag.en}</span><span class="t-zh">{item.tag.zh}</span>
+              </span>
+              <time class="news-date" datetime={item.date}>{item.dateDisplay}</time>
+            </div>
+            <h2 class="news-title">
+              <span class="t-en">{item.en.title}</span><span class="t-zh">{item.zh.title}</span>
+            </h2>
+            <p class="text-muted mt-4">
+              <span class="t-en">{item.en.body}</span><span class="t-zh">{item.zh.body}</span>
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: var(--white); padding: 72px 0 60px;
+  }
+  .page-hero .section-label { color: var(--sky); }
+  .page-hero h1 { color: var(--white); font-size: 2.8rem; margin: 8px 0 16px; }
+  .page-hero p { color: rgba(255,255,255,0.78); max-width: 560px; }
+
+  .news-feed { display: flex; flex-direction: column; gap: 20px; }
+  .news-card { padding: 28px 32px; }
+  .news-header { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; flex-wrap: wrap; }
+  .news-tag { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; }
+  .news-date { font-size: 0.82rem; color: var(--text-muted); }
+  .news-title { font-size: 1.15rem; font-weight: 700; line-height: 1.35; }
+</style>

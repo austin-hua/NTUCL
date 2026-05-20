@@ -1,0 +1,178 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const areas = [
+  {
+    tag: { en: 'Core', zh: '核心' },
+    en: {
+      title: 'Consensus Protocols',
+      desc: 'We study classical and modern consensus algorithms from a theoretical and systems perspective. This includes Paxos, Raft, PBFT, HotStuff, and novel variants designed for open, permissionless networks. Our work addresses liveness, safety, and performance under Byzantine and crash failures.',
+      topics: ['Byzantine Fault Tolerance', 'Leader-based Consensus', 'DAG-based BFT', 'Optimistic Fast Paths'],
+    },
+    zh: {
+      title: '共識協議',
+      desc: '我們從理論與系統角度研究經典及現代共識演算法，包括 Paxos、Raft、PBFT、HotStuff 及針對開放式無許可網路設計的新型變體，探討在拜占庭與崩潰失敗下的活性、安全性與效能。',
+      topics: ['拜占庭容錯', '領導者共識', 'DAG 拜占庭容錯', '樂觀快速路徑'],
+    },
+  },
+  {
+    tag: { en: 'Core', zh: '核心' },
+    en: {
+      title: 'Blockchain Systems',
+      desc: 'We design, implement, and formally analyze blockchain protocols. Our research covers layer-1 consensus to layer-2 scaling solutions, cross-chain communication, and the economic incentive structures that govern decentralized networks.',
+      topics: ['Proof-of-Stake', 'Sharding', 'Rollups & L2', 'Cross-Chain Bridges', 'Incentive Design'],
+    },
+    zh: {
+      title: '區塊鏈系統',
+      desc: '我們設計、實作並形式化分析區塊鏈協議，涵蓋第一層共識至第二層擴展方案、跨鏈通訊，以及治理去中心化網路的經濟激勵結構。',
+      topics: ['權益證明', '分片技術', '卷積與 L2', '跨鏈橋', '激勵機制設計'],
+    },
+  },
+  {
+    tag: { en: 'Applied', zh: '應用' },
+    en: {
+      title: 'FinTech & Decentralized Finance',
+      desc: 'We investigate the security and efficiency of DeFi protocols, including decentralized exchanges, lending platforms, and stablecoin mechanisms. We apply formal methods to detect smart contract vulnerabilities and economic exploits.',
+      topics: ['Smart Contract Verification', 'AMM Security', 'MEV & Front-running', 'Stablecoins'],
+    },
+    zh: {
+      title: '金融科技與去中心化金融',
+      desc: '我們研究去中心化金融協議的安全性與效率，包括去中心化交易所、借貸平台與穩定幣機制，並運用形式化方法偵測智能合約漏洞與經濟攻擊。',
+      topics: ['智能合約驗證', 'AMM 安全性', 'MEV 與搶跑攻擊', '穩定幣'],
+    },
+  },
+  {
+    tag: { en: 'Applied', zh: '應用' },
+    en: {
+      title: 'Big Data & Distributed Analytics',
+      desc: 'Our work on big data focuses on scalable data processing pipelines that integrate with blockchain systems for verifiable computation and auditable analytics.',
+      topics: ['Verifiable Computation', 'Scalable Pipelines', 'Data Provenance', 'Privacy-Preserving Analytics'],
+    },
+    zh: {
+      title: '大數據與分散式分析',
+      desc: '我們的大數據研究聚焦於可擴展的資料處理管道，整合區塊鏈系統以實現可驗證計算與可稽核分析。',
+      topics: ['可驗證計算', '可擴展管道', '資料來源追蹤', '隱私保護分析'],
+    },
+  },
+  {
+    tag: { en: 'Systems', zh: '系統' },
+    en: {
+      title: 'Virtual Machines & Compilers',
+      desc: 'Building on Prof. Liao\'s expertise in systems software, we research compiler optimizations and virtual machine designs for blockchain execution environments, including EVM optimization and WebAssembly-based runtimes.',
+      topics: ['EVM Optimization', 'Wasm Runtimes', 'JIT Compilation', 'Android Virtualization'],
+    },
+    zh: {
+      title: '虛擬機器與編譯器',
+      desc: '延續廖教授在系統軟體方面的研究，我們探討區塊鏈執行環境的編譯器最佳化與虛擬機器設計，包括 EVM 最佳化與 WebAssembly 執行環境。',
+      topics: ['EVM 最佳化', 'Wasm 執行環境', 'JIT 編譯', 'Android 虛擬化'],
+    },
+  },
+  {
+    tag: { en: 'Emerging', zh: '新興領域' },
+    en: {
+      title: 'Quantum Computing',
+      desc: 'We explore the intersection of quantum computing and information science, including quantum machine learning, quantum financial simulation, and quantum-inspired algorithms for classical problems in cryptography and optimization.',
+      topics: ['Quantum Machine Learning', 'Quantum Finance', 'Quantum State Preparation', 'Quantum-Inspired Algorithms'],
+    },
+    zh: {
+      title: '量子計算',
+      desc: '我們探索量子計算與資訊科學的交叉領域，包括量子機器學習、量子金融模擬，以及應用於密碼學與最佳化問題的量子啟發演算法。',
+      topics: ['量子機器學習', '量子金融', '量子態製備', '量子啟發演算法'],
+    },
+  },
+  {
+    tag: { en: 'Emerging', zh: '新興領域' },
+    en: {
+      title: 'Artificial Intelligence',
+      desc: 'Our AI research spans deep learning, multi-agent reinforcement learning, and large language model applications. We study cooperative MARL for distributed decision-making and apply AI techniques to blockchain analytics, image recognition, and natural language understanding.',
+      topics: ['Multi-Agent Reinforcement Learning', 'Deep Learning', 'LLM Applications', 'Blockchain Analytics'],
+    },
+    zh: {
+      title: '人工智慧',
+      desc: '我們的 AI 研究涵蓋深度學習、多智能體強化學習與大型語言模型應用，探索合作式 MARL 用於分散式決策，並將 AI 技術應用於區塊鏈分析、影像識別與自然語言理解。',
+      topics: ['多智能體強化學習', '深度學習', '大型語言模型應用', '區塊鏈分析'],
+    },
+  },
+  {
+    tag: { en: 'Emerging', zh: '新興領域' },
+    en: {
+      title: 'Neuroengineering & Brain-Computer Interfaces',
+      desc: 'We investigate the engineering foundations of brain-computer interfaces, including signal acquisition, neural decoding, and the design of low-latency, high-reliability communication systems between neural activity and computing devices.',
+      topics: ['Neural Signal Decoding', 'BCI System Design', 'Low-Latency Neural Communication', 'Implantable Devices'],
+    },
+    zh: {
+      title: '神經工程與腦機介面',
+      desc: '我們研究腦機介面的工程基礎，包括神經訊號擷取、神經解碼，以及設計神經活動與計算裝置之間低延遲、高可靠性的通訊系統。',
+      topics: ['神經訊號解碼', '腦機介面系統設計', '低延遲神經通訊', '植入式裝置'],
+    },
+  },
+];
+---
+
+<Layout title="Research" description="Research areas at NTU Consensus Labs — consensus protocols, blockchain systems, FinTech, quantum computing, AI, and neuroengineering.">
+  <section class="page-hero">
+    <div class="container">
+      <span class="section-label"><span class="t-en">What We Do</span><span class="t-zh">我們的工作</span></span>
+      <h1><span class="t-en">Research</span><span class="t-zh">研究</span></h1>
+      <p>
+        <span class="t-en">Our lab sits at the intersection of distributed systems, cryptography, and applied computer science. We pursue both theoretical foundations and practical systems.</span>
+        <span class="t-zh">我們的實驗室位於分散式系統、密碼學與應用電腦科學的交叉領域，兼顧理論基礎與實際系統研究。</span>
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="areas-list">
+        {areas.map((area, i) => (
+          <article class="area-row">
+            <div class="area-num">0{i + 1}</div>
+            <div class="area-body">
+              <div class="area-top">
+                <span class="tag">
+                  <span class="t-en">{area.tag.en}</span><span class="t-zh">{area.tag.zh}</span>
+                </span>
+                <h2><span class="t-en">{area.en.title}</span><span class="t-zh">{area.zh.title}</span></h2>
+              </div>
+              <p class="text-muted mt-4">
+                <span class="t-en">{area.en.desc}</span>
+                <span class="t-zh">{area.zh.desc}</span>
+              </p>
+              <div class="topics mt-6">
+                {area.en.topics.map((t, j) => (
+                  <span class="tag">
+                    <span class="t-en">{t}</span>
+                    <span class="t-zh">{area.zh.topics[j]}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: var(--white); padding: 72px 0 60px;
+  }
+  .page-hero .section-label { color: var(--sky); }
+  .page-hero h1 { color: var(--white); font-size: 2.8rem; margin: 8px 0 16px; }
+  .page-hero p { color: rgba(255,255,255,0.78); max-width: 560px; font-size: 1.05rem; }
+
+  .areas-list { display: flex; flex-direction: column; }
+  .area-row { display: flex; gap: 48px; padding: 48px 0; border-bottom: 1px solid var(--gray); align-items: flex-start; }
+  .area-row:first-child { border-top: 1px solid var(--gray); }
+  .area-num { font-size: 2.5rem; font-weight: 800; color: var(--gray); flex-shrink: 0; width: 56px; line-height: 1; padding-top: 6px; user-select: none; }
+  .area-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .area-top h2 { font-size: 1.4rem; }
+  .topics { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  @media (max-width: 600px) {
+    .area-row { flex-direction: column; gap: 12px; }
+    .area-num { font-size: 1.5rem; }
+  }
+</style>

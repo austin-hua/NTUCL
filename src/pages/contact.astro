@@ -1,0 +1,148 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Contact" description="Contact NTU Consensus Labs at National Taiwan University.">
+  <section class="page-hero">
+    <div class="container">
+      <span class="section-label"><span class="t-en">Get in Touch</span><span class="t-zh">聯絡我們</span></span>
+      <h1><span class="t-en">Contact</span><span class="t-zh">聯絡</span></h1>
+      <p>
+        <span class="t-en">Interested in our research, collaboration opportunities, or joining the lab? We'd love to hear from you.</span>
+        <span class="t-zh">對我們的研究、合作機會或加入實驗室有興趣嗎？歡迎與我們聯繫。</span>
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <div class="info-block">
+          <div class="info-icon">✉️</div>
+          <div>
+            <h3><span class="t-en">Email</span><span class="t-zh">電子郵件</span></h3>
+            <p class="text-muted">
+              <span class="t-en">For research inquiries:</span>
+              <span class="t-zh">研究諮詢請來信：</span>
+              <br /><a href="mailto:liao@csie.ntu.edu.tw">liao@csie.ntu.edu.tw</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="info-block">
+          <div class="info-icon">🎓</div>
+          <div>
+            <h3><span class="t-en">Prospective Students</span><span class="t-zh">有意加入的學生</span></h3>
+            <p class="text-muted">
+              <span class="t-en">We welcome applications from motivated MS and PhD students with a background in distributed systems, algorithms, or security. Please email Prof. Liao with your CV and a brief statement of research interest.</span>
+              <span class="t-zh">歡迎對分散式系統、演算法或資訊安全有背景的碩博士生申請，請將個人履歷及研究興趣聲明寄給廖教授。</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="info-block">
+          <div class="info-icon">🤝</div>
+          <div>
+            <h3><span class="t-en">Industry Collaboration</span><span class="t-zh">產業合作</span></h3>
+            <p class="text-muted">
+              <span class="t-en">We are open to research partnerships with companies working on blockchain infrastructure, FinTech, and distributed systems. Please reach out to discuss opportunities.</span>
+              <span class="t-zh">我們歡迎與區塊鏈基礎設施、金融科技及分散式系統領域的企業合作，請來信洽詢合作機會。</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-side">
+        <div class="map-wrap">
+          <iframe
+            src="https://maps.google.com/maps?q=25.0194261,121.5415403&z=18&ie=UTF8&iwloc=&output=embed"
+            width="100%"
+            height="280"
+            style="border:0;"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="CSIE Der Tian Hall, NTU"
+          ></iframe>
+          <a
+            href="https://www.google.com/maps/place/Information+Engineering+Graduate+Institute+of+Taiwan+University/@25.0196395,121.5409791,18z/data=!4m6!3m5!1s0x3442aa266c2c464f:0xe6fb766fa884af58!8m2!3d25.0194261!4d121.5415403"
+            target="_blank"
+            rel="noopener"
+            class="map-open-btn"
+          >
+            <span class="t-en">Open in Google Maps ↗</span>
+            <span class="t-zh">在 Google 地圖上開啟 ↗</span>
+          </a>
+        </div>
+
+        <div class="quick-links card mt-6">
+          <h3 style="margin-bottom:16px"><span class="t-en">Quick Links</span><span class="t-zh">快速連結</span></h3>
+          <a href="https://www.facebook.com/NTUConsensus" target="_blank" rel="noopener" class="quick-link">
+            <span>Facebook</span><span>↗</span>
+          </a>
+          <a href="https://www.linkedin.com/company/ntu-consensus-labs/" target="_blank" rel="noopener" class="quick-link">
+            <span>LinkedIn</span><span>↗</span>
+          </a>
+          <a href="https://www.csie.ntu.edu.tw/~liao/" target="_blank" rel="noopener" class="quick-link">
+            <span><span class="t-en">Prof. Liao's Homepage</span><span class="t-zh">廖教授個人頁面</span></span><span>↗</span>
+          </a>
+          <a href="https://www.csie.ntu.edu.tw/en/" target="_blank" rel="noopener" class="quick-link">
+            <span>NTU CSIE</span><span>↗</span>
+          </a>
+          <a href="https://www.ntu.edu.tw/english/" target="_blank" rel="noopener" class="quick-link">
+            <span>National Taiwan University</span><span>↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: var(--white); padding: 72px 0 60px;
+  }
+  .page-hero .section-label { color: var(--sky); }
+  .page-hero h1 { color: var(--white); font-size: 2.8rem; margin: 8px 0 16px; }
+  .page-hero p { color: rgba(255,255,255,0.78); max-width: 560px; }
+
+  .contact-grid { display: grid; grid-template-columns: 1fr 380px; gap: 56px; align-items: flex-start; }
+  .contact-info { display: flex; flex-direction: column; gap: 36px; }
+  .info-block { display: flex; gap: 20px; align-items: flex-start; }
+  .info-icon { font-size: 1.5rem; flex-shrink: 0; width: 36px; }
+  .info-block h3 { font-size: 1rem; margin-bottom: 6px; }
+  .info-block p { font-size: 0.9rem; line-height: 1.7; }
+
+  .map-wrap {
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--gray);
+    box-shadow: var(--shadow);
+  }
+  .map-wrap iframe { display: block; }
+  .map-open-btn {
+    display: block;
+    text-align: center;
+    padding: 10px;
+    background: var(--off-white);
+    color: var(--blue);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-top: 1px solid var(--gray);
+    transition: background var(--transition), color var(--transition);
+  }
+  .map-open-btn:hover { background: var(--navy); color: var(--white); }
+
+  .quick-links { padding: 24px; }
+  .quick-link {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 0; border-bottom: 1px solid var(--gray); font-size: 0.9rem;
+    font-weight: 500; color: var(--text); transition: color var(--transition); text-decoration: none;
+  }
+  .quick-link:last-child { border-bottom: none; }
+  .quick-link:hover { color: var(--blue); }
+
+  @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+</style>
